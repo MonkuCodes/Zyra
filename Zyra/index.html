@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyra - IEDC x IEEE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+    <div class="vignette"></div>
+
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-image-wrapper">
+                <canvas id="logoCanvas"></canvas> <!-- Added for Binary Particle Effect -->
+                <img src="logo_v4.png" alt="Zyra Logo" class="logo">
+                <img src="logo_v4.png" alt="" class="logo glitch-layer layer-1">
+                <img src="logo_v4.png" alt="" class="logo glitch-layer layer-2">
+            </div>
+            <div class="tagline">INNOVATION MEETS TECHNOLOGY</div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- SVG Pie Menu -->
+        <div class="circle-menu" id="circleMenu">
+            <svg viewBox="0 0 100 100" class="pie-chart">
+                <!-- Slice 1: E-Sports (Top Right) -->
+                <g class="slice-group" id="group-timeline" onclick="selectSlice('timeline')">
+                    <path d="M50 50 L50 2 A48 48 0 0 1 91.57 74 Z" class="slice-path"></path>
+                    <text x="65" y="40" class="slice-text">Timeline</text>
+                </g>
+
+                <!-- Slice 2: Events (Bottom) -->
+                <g class="slice-group" id="group-events" onclick="selectSlice('events')">
+                    <path d="M50 50 L91.57 74 A48 48 0 0 1 8.43 74 Z" class="slice-path"></path>
+                    <text x="50" y="80" class="slice-text" text-anchor="middle">Events</text>
+                </g>
+
+                <!-- Slice 3: Webinar (Top Left) -->
+                <g class="slice-group" id="group-aboutus" onclick="selectSlice('aboutus')">
+                    <path d="M50 50 L8.43 74 A48 48 0 0 1 50 2 Z" class="slice-path"></path>
+                    <text x="35" y="40" class="slice-text" text-anchor="end">About Us</text>
+                </g>
+            </svg>
+            </svg>
+            <!-- Outer Ring Layer -->
+            <div class="outer-ring"></div>
+            <button id="play-game-btn" class="central-btn">G</button>
+        </div>
+
+        <!-- Proxy Overlay for Animation -->
+        <div id="morph-overlay" class="morph-overlay">
+            <span id="morph-text">Category</span>
+        </div>
+
+        <div id="content-display" class="content-display">
+            <div id="content-timeline" class="content-section">
+                <ul>
+                    <li>E-Football</li>
+                    <li>BGMI / FreeFire</li>
+                    <li>Mini Militia</li>
+                </ul>
+            </div>
+
+            <div id="content-events" class="content-section">
+                <ul>
+                    <li>Agentic AI Works</li>
+                    <li>Prototyping</li>
+                </ul>
+            </div>
+
+            <div id="content-aboutus" class="content-section">
+                <ul>
+                    <li>n8n</li>
+                    <li>Devops</li>
+                    <li>CyberSecurity</li>
+                    <li>Intelligent Systems</li>
+                    <li>IoT</li>
+                </ul>
+            </div>
+
+            <div id="content-contact" class="content-section">
+                <ul>
+                    <li>Instagram</li>
+                    <li>LinkedIn</li>
+                    <li>Gmail</li>
+                </ul>
+            </div>
+
+            <button id="back-btn" onclick="resetMenu()">← Back</button>
+        </div>
+    </main>
+
+    <canvas id="sparksCanvas"></canvas>
+
+    <!-- Game Overlay -->
+    <div id="game-overlay" class="hidden">
+        <canvas id="gameCanvas"></canvas>
+        <div id="game-ui">
+            <h1 class="glitch-text" data-text="NEON DODGE">NEON DODGE</h1>
+            <p>Score: <span id="score">0</span></p>
+            <p id="game-over-msg" class="hidden">GAME OVER</p>
+            <button id="restart-btn" class="hidden">RETRY</button>
+            <button id="close-game-btn">CLOSE</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>

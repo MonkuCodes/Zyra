@@ -1,0 +1,25 @@
+/* Logo Canvas for Binary Effect */
+#logoCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    /* Above images */
+    opacity: 0;
+    /* Hidden by default */
+    pointer-events: none;
+    /* Let clicks pass through if needed */
+    transition: opacity 0.3s ease;
+}
+
+/* Hide images when canvas is active (handled by JS class 'active') */
+.logo-container.active .logo,
+.logo-container.active .glitch-layer {
+    opacity: 0 !important;
+}
+
+.logo-container.active #logoCanvas {
+    opacity: 1;
+}
